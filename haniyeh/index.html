@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24151f">
+  <meta name="description" content="یک دعوت کوچک و تعاملی برای یک دیت اول با هانیه.">
+  <meta property="og:title" content="برای هانیه؛ یک قرار قشنگ">
+  <meta property="og:description" content="هانیه، بیا با هم یک قرار به سلیقه‌ی خودت برنامه‌ریزی کنیم.">
+  <title>برای هانیه | یک قرار قشنگ</title>
+  <link rel="stylesheet" href="assets/styles.css?v=20261214-haniyeh-1">
+  <script src="assets/config.js?v=20261214-haniyeh-1" defer></script>
+  <script src="assets/script.js?v=20261214-haniyeh-1" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <header class="topline">
+      <span class="tiny-star" aria-hidden="true">✦</span>
+      <span>یک دعوت کوچولو، با کلی ذوق</span>
+      <span class="tiny-star" aria-hidden="true">✦</span>
+    </header>
+
+    <section class="invitation" aria-labelledby="main-title">
+      <div class="card-glow" aria-hidden="true"></div>
+      <div class="card-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> مخصوص هانیه <span class="eyebrow-line"></span></div>
+
+        <section class="wizard-step active" id="step-welcome">
+          <div class="flower-mark" aria-hidden="true">
+            <span class="flower-petal petal-one"></span>
+            <span class="flower-petal petal-two"></span>
+            <span class="flower-petal petal-three"></span>
+            <span class="flower-petal petal-four"></span>
+            <span class="flower-center">♥</span>
+          </div>
+          <p class="name-line">هانیهِ عزیز،</p>
+          <h1 id="main-title">حاضری یه خاطره‌ی قشنگ <em>بسازیم؟</em></h1>
+          <p class="intro">دوست دارم به یه دیت اول دعوتت کنم؛ یه قرار ساده و بی‌تکلف، برای گپ زدن، خندیدن و شناختن همدیگه. این بار همه‌چیز رو با سلیقه‌ی خودت انتخاب کن!</p>
+          <div class="soft-divider" aria-hidden="true"><span>✧</span></div>
+          <p class="question">پایه‌ای؟</p>
+          <div class="answer-area" id="answer-area">
+            <button class="button button-primary yes-button" id="yes-button" type="button">
+              <span>آره، بزن بریم!</span><span class="button-heart" aria-hidden="true">♥</span>
+            </button>
+            <button class="button button-quiet no-button" id="no-button" type="button" aria-label="نه؛ این دکمه شوخیه و از دسترس فرار می‌کنه" tabindex="-1">نه 🙈</button>
+          </div>
+          <p class="gentle-note">قول می‌دم قرارمون ساده، خوش‌حال‌کننده و بدون هیچ فشاری باشه.</p>
+        </section>
+
+        <section class="wizard-step" id="step-place" hidden>
+          <div class="step-heading">
+            <span class="step-kicker">مرحله‌ی اول از سه</span>
+            <h2>قرارمون کجا باشه؟</h2>
+            <p>تو انتخاب کن؛ من با هرکدوم موافقم.</p>
+          </div>
+          <div class="choice-grid place-grid">
+            <button class="choice-card" type="button" data-place="restaurant" aria-pressed="false">
+              <span class="choice-emoji" aria-hidden="true">🍽️</span>
+              <span class="choice-title">رستوران</span>
+              <span class="choice-caption">یه غذای خوشمزه و گپ مفصل</span>
+            </button>
+            <button class="choice-card" type="button" data-place="cafe" aria-pressed="false">
+              <span class="choice-emoji" aria-hidden="true">☕</span>
+              <span class="choice-title">کافه</span>
+              <span class="choice-caption">یه نوشیدنی و حال خوب</span>
+            </button>
+          </div>
+
+          <div class="menu-panel" id="menu-panel" hidden>
+            <div class="menu-heading">
+              <div>
+                <span class="step-kicker" id="menu-kicker">انتخاب خوشمزه</span>
+                <h3 id="menu-title">چی دوست داری؟</h3>
+              </div>
+              <button class="surprise-button" id="surprise-button" type="button">🎲 انتخاب شانسی</button>
+            </div>
+            <p class="menu-hint" id="menu-hint">یکی رو انتخاب کن؛ البته انتخاب شانسی هم داریم!</p>
+            <div class="choice-grid menu-grid" id="menu-grid"></div>
+            <p class="selected-hint" id="selected-hint" aria-live="polite">هنوز چیزی انتخاب نکردی.</p>
+          </div>
+
+          <div class="wizard-actions">
+            <button class="button button-quiet back-button" type="button" data-back="welcome">برگشت</button>
+            <button class="button button-primary" id="to-date-button" type="button" disabled>بریم سراغ تاریخ <span aria-hidden="true">←</span></button>
+          </div>
+        </section>
+
+        <section class="wizard-step" id="step-date" hidden>
+          <div class="step-heading">
+            <span class="step-kicker">مرحله‌ی دوم از سه</span>
+            <h2>چه روزی بهت خوش می‌گذره؟</h2>
+            <p>یه تاریخ شمسی و ساعت دلخواه انتخاب کن.</p>
+          </div>
+
+          <div class="date-picker" id="date-picker">
+            <div class="calendar-header">
+              <button class="month-nav" id="prev-month" type="button" aria-label="ماه قبل">‹</button>
+              <div class="calendar-month" id="calendar-month" aria-live="polite"></div>
+              <button class="month-nav" id="next-month" type="button" aria-label="ماه بعد">›</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+            </div>
+            <div class="calendar-days" id="calendar-days" role="group" aria-label="روزهای ماه"></div>
+            <div class="date-selection">
+              <span class="selection-label">تاریخ انتخابی تو</span>
+              <strong id="selected-date-label">هنوز انتخاب نشده</strong>
+            </div>
+          </div>
+
+          <div class="time-picker">
+            <div class="time-heading">
+              <span class="step-kicker">ساعت قرار</span>
+              <strong id="selected-time-label">یک ساعت انتخاب کن</strong>
+            </div>
+            <div class="time-options" id="time-options"></div>
+          </div>
+
+          <div class="wizard-actions">
+            <button class="button button-quiet back-button" type="button" data-back="place">برگشت</button>
+            <button class="button button-primary" id="to-review-button" type="button" disabled>ببینیم چی انتخاب کردی <span aria-hidden="true">←</span></button>
+          </div>
+        </section>
+
+        <section class="wizard-step" id="step-review" hidden>
+          <div class="step-heading">
+            <span class="step-kicker">مرحله‌ی آخر</span>
+            <h2>پس قرارمون این شد؟</h2>
+            <p>یه نگاه آخر بنداز؛ هر چیزی رو خواستی می‌تونی تغییر بدی.</p>
+          </div>
+          <div class="summary-card" id="summary-card">
+            <div class="summary-row">
+              <span class="summary-icon">📍</span>
+              <span class="summary-label">مکان قرار</span>
+              <strong id="summary-place">—</strong>
+              <button class="summary-edit" type="button" data-edit="place">تغییر</button>
+            </div>
+            <div class="summary-row">
+              <span class="summary-icon" id="summary-item-icon">🍰</span>
+              <span class="summary-label" id="summary-item-label">انتخاب تو</span>
+              <strong id="summary-item">—</strong>
+              <button class="summary-edit" type="button" data-edit="item">تغییر</button>
+            </div>
+            <div class="summary-row">
+              <span class="summary-icon">🗓️</span>
+              <span class="summary-label">تاریخ شمسی</span>
+              <strong id="summary-date">—</strong>
+              <button class="summary-edit" type="button" data-edit="date">تغییر</button>
+            </div>
+            <div class="summary-row">
+              <span class="summary-icon">🕰️</span>
+              <span class="summary-label">ساعت قرار</span>
+              <strong id="summary-time">—</strong>
+              <button class="summary-edit" type="button" data-edit="time">تغییر</button>
+            </div>
+          </div>
+          <div class="save-note" id="save-note" role="status" aria-live="polite">بعد از ثبت، انتخاب‌هات در Google Sheets ذخیره می‌شن.</div>
+          <div class="wizard-actions review-actions">
+            <button class="button button-quiet back-button" type="button" data-back="date">تغییر تاریخ</button>
+            <button class="button button-primary" id="save-button" type="button">ثبت انتخاب‌ها 💌</button>
+          </div>
+          <div class="final-message" id="final-message" hidden>
+            <div class="response-icon" aria-hidden="true">♥</div>
+            <h3>چه خوب که قراره همدیگه رو ببینیم! ♥</h3>
+            <p>هانیه، مشتاقم هرچه زودتر ببینمت؛ امیدوارم کنار هم یه قرار قشنگ و پر از لحظه‌های خوب داشته باشیم.</p>
+          </div>
+        </section>
+
+        <div class="global-toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <div class="card-bottom"><span>با آرزوی یک لبخند</span><span class="bottom-heart" aria-hidden="true">♥</span></div>
+    </section>
+
+    <footer class="footer-note"><span>گاهی قشنگ‌ترین اتفاق‌ها با یک انتخاب کوچیک شروع می‌شن.</span><span class="footer-sparkle" aria-hidden="true">✧</span></footer>
+  </main>
+</body>
+</html>
