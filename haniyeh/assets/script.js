@@ -2,7 +2,7 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const steps = ['step-welcome', 'step-place', 'step-date', 'step-review'];
+  const steps = ['step-welcome', 'step-hub', 'step-place', 'step-date', 'step-review', 'step-game', 'step-notes'];
   const state = {
     placeType: '',
     choiceKey: '',
@@ -88,12 +88,23 @@
   }
 
   function showStep(id) {
+    const target = $(id);
+    if (!target) return;
+
     steps.forEach((stepId) => {
       const element = $(stepId);
       const isActive = stepId === id;
       element.hidden = !isActive;
       element.classList.toggle('active', isActive);
+      if (isActive) {
+        element.classList.remove('page-enter');
+        void element.offsetWidth;
+        element.classList.add('page-enter');
+      } else {
+        element.classList.remove('page-enter');
+      }
     });
+
     const card = document.querySelector('.invitation');
     if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -402,85 +413,22 @@
   let lastNoteIndex = -1;
 
   function showExtrasHub() {
-    $('extras-hub').hidden = false;
-    $('extra-game').hidden = true;
-    $('extra-notes').hidden = true;
-    $('extras-hub').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  function renderGameRound() {
-    $('game-stage').hidden = false;
-    $('game-result').hidden = true;
-    const question = gameQuestions[gameRound];
-    $('game-counter').textContent = 'انتخاب ' + faNumber(gameRound + 1) + ' از ' + faNumber(gameQuestions.length);
-    $('game-question').textContent = question.question;
-
-    const progress = $('game-progress-fill');
-    progress.style.width = (gameRound / gameQuestions.length * 100) + '%';
-    progress.parentElement.setAttribute('aria-valuenow', String(gameRound));
-
-    const options = $('game-options');
-    options.replaceChildren();
-    question.options.forEach((label, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'game-choice';
-      button.textContent = label;
-      button.addEventListener('click', () => {
-        gameAnswers.push({ question: question.question, choice: label });
-        gameRound += 1;
-        if (gameRound >= gameQuestions.length) {
-          showGameResult();
-        } else {
-          renderGameRound();
-        }
-      });
-      options.append(button);
-    });
-  }
-
-  function showGameResult() {
-    $('game-stage').hidden = true;
-    $('game-result').hidden = false;
-    $('game-progress-fill').style.width = '100%';
-    $('game-progress-fill').parentElement.setAttribute('aria-valuenow', String(gameQuestions.length));
-    const summary = $('game-summary');
-    summary.replaceChildren();
-
-    gameAnswers.forEach((answer) => {
-      const item = document.createElement('li');
-      const question = document.createElement('span');
-      question.className = 'game-summary-question';
-      question.textContent = answer.question;
-      const choice = document.createElement('strong');
-      choice.textContent = answer.choice;
-      item.append(question, choice);
-      summary.append(item);
-    });
-    $('game-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  function startGame() {
-    gameRound = 0;
-    gameAnswers = [];
-    renderGameRound();
-    $('extra-game').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  function showNextNote() {
-    const candidates = notes.map((note, index) => index).filter((index) => index !== lastNoteIndex);
-    lastNoteIndex = candidates[Math.floor(Math.random() * candidates.length)];
-    $('featured-note').textContent = notes[lastNoteIndex];
+    showStep('step-hub');
   }
 
   function openExtraPage(page) {
-    $('extras-hub').hidden = true;
-    $('extra-game').hidden = page !== 'game';
-    $('extra-notes').hidden = page !== 'notes';
-    if (page === 'game') startGame();
+    if (page === 'planner') {
+      showStep('step-place');
+      return;
+    }
+    if (page === 'game') {
+      startGame();
+      showStep('step-game');
+      return;
+    }
     if (page === 'notes') {
       showNextNote();
-      $('extra-notes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showStep('step-notes');
     }
   }
 
@@ -512,7 +460,7 @@
     }
   }
 
-  $('yes-button').addEventListener('click', () => showStep('step-place'));
+  $('yes-button').addEventListener('click', () => showStep('step-hub'));
   $('no-button').addEventListener('pointerenter', moveNoButton);
   $('no-button').addEventListener('pointerdown', moveNoButton);
   $('no-button').addEventListener('touchstart', moveNoButton, { passive: false });
@@ -540,19 +488,19 @@
     });
   });
 
+  const backTargets = {
+    welcome: 'step-welcome',
+    hub: 'step-hub',
+    place: 'step-place',
+    date: 'step-date'
+  };
   document.querySelectorAll('[data-back]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const target = button.dataset.back;
-      showStep(target === 'welcome' ? 'step-welcome' : target === 'place' ? 'step-place' : 'step-date');
-    });
+    button.addEventListener('click', () => showStep(backTargets[button.dataset.back] || 'step-hub'));
   });
 
 
   document.querySelectorAll('[data-extra-open]').forEach((button) => {
     button.addEventListener('click', () => openExtraPage(button.dataset.extraOpen));
-  });
-  document.querySelectorAll('[data-extra-back]').forEach((button) => {
-    button.addEventListener('click', showExtrasHub);
   });
   $('next-note-button').addEventListener('click', showNextNote);
   document.querySelector('[data-game-restart]').addEventListener('click', startGame);
