@@ -365,6 +365,125 @@
     }
   }
 
+
+  const gameQuestions = [
+    {
+      question: 'برای شروع قرار، کدوم حال‌وهوا رو بیشتر دوست داری؟',
+      options: ['یه کافه‌ی دنج و آروم ☕', 'یه قدم‌زدن و گپ زدن 🌙']
+    },
+    {
+      question: 'موسیقی قرارمون چه مدلی باشه؟',
+      options: ['آهنگ‌های آروم و ملایم 🎶', 'یه پلی‌لیست شاد و پرانرژی 🎧']
+    },
+    {
+      question: 'اگه نوبت دسر بشه، انتخابت چیه؟',
+      options: ['چیزکیک و دسرهای لطیف 🍰', 'شکلات؛ هرچی شکلاتی‌تر بهتر 🍫']
+    },
+    {
+      question: 'کدوم زمان برای یه قرار قشنگ‌تره؟',
+      options: ['عصر، قبل از غروب 🌇', 'شب، زیر نور چراغ‌ها ✨']
+    },
+    {
+      question: 'آخر قرار یه یادگاری کوچولو داشته باشیم؟',
+      options: ['یه عکس دونفره‌ی ساده 📸', 'یه خاطره که فقط خودمون یادمون بمونه 💫']
+    }
+  ];
+  const notes = [
+    'از آشنایی با تو حس خوبی دارم و خوشحالم که قراره بیشتر همدیگه رو بشناسیم.',
+    'قرار نیست همه‌چیز از قبل معلوم باشه؛ همین که کنار هم راحت باشیم، خودش شروع قشنگیه.',
+    'دوست دارم از اون قرارهایی باشه که بعدش با لبخند یادش کنیم.',
+    'مشتاقم بیشتر از سلیقه‌ها، فکرها و چیزهایی که خوشحالت می‌کنن بدونم.',
+    'امیدوارم کنار هم کلی حرف برای گفتن و دلیل کوچیک برای خندیدن داشته باشیم.',
+    'به نظرم بهترین آشنایی‌ها اون‌هایی‌ان که توشون می‌شه خودِ واقعی‌مون باشیم.',
+    'خوشحالم که فرصت داریم یه خاطره‌ی تازه رو از همین‌جا شروع کنیم.'
+  ];
+  let gameRound = 0;
+  let gameAnswers = [];
+  let lastNoteIndex = -1;
+
+  function showExtrasHub() {
+    $('extras-hub').hidden = false;
+    $('extra-game').hidden = true;
+    $('extra-notes').hidden = true;
+    $('extras-hub').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function renderGameRound() {
+    $('game-stage').hidden = false;
+    $('game-result').hidden = true;
+    const question = gameQuestions[gameRound];
+    $('game-counter').textContent = 'انتخاب ' + faNumber(gameRound + 1) + ' از ' + faNumber(gameQuestions.length);
+    $('game-question').textContent = question.question;
+
+    const progress = $('game-progress-fill');
+    progress.style.width = (gameRound / gameQuestions.length * 100) + '%';
+    progress.parentElement.setAttribute('aria-valuenow', String(gameRound));
+
+    const options = $('game-options');
+    options.replaceChildren();
+    question.options.forEach((label, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'game-choice';
+      button.textContent = label;
+      button.addEventListener('click', () => {
+        gameAnswers.push({ question: question.question, choice: label });
+        gameRound += 1;
+        if (gameRound >= gameQuestions.length) {
+          showGameResult();
+        } else {
+          renderGameRound();
+        }
+      });
+      options.append(button);
+    });
+  }
+
+  function showGameResult() {
+    $('game-stage').hidden = true;
+    $('game-result').hidden = false;
+    $('game-progress-fill').style.width = '100%';
+    $('game-progress-fill').parentElement.setAttribute('aria-valuenow', String(gameQuestions.length));
+    const summary = $('game-summary');
+    summary.replaceChildren();
+
+    gameAnswers.forEach((answer) => {
+      const item = document.createElement('li');
+      const question = document.createElement('span');
+      question.className = 'game-summary-question';
+      question.textContent = answer.question;
+      const choice = document.createElement('strong');
+      choice.textContent = answer.choice;
+      item.append(question, choice);
+      summary.append(item);
+    });
+    $('game-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function startGame() {
+    gameRound = 0;
+    gameAnswers = [];
+    renderGameRound();
+    $('extra-game').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function showNextNote() {
+    const candidates = notes.map((note, index) => index).filter((index) => index !== lastNoteIndex);
+    lastNoteIndex = candidates[Math.floor(Math.random() * candidates.length)];
+    $('featured-note').textContent = notes[lastNoteIndex];
+  }
+
+  function openExtraPage(page) {
+    $('extras-hub').hidden = true;
+    $('extra-game').hidden = page !== 'game';
+    $('extra-notes').hidden = page !== 'notes';
+    if (page === 'game') startGame();
+    if (page === 'notes') {
+      showNextNote();
+      $('extra-notes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
   function moveNoButton(event) {
     if (event) event.preventDefault();
     const area = $('answer-area');
@@ -427,6 +546,16 @@
       showStep(target === 'welcome' ? 'step-welcome' : target === 'place' ? 'step-place' : 'step-date');
     });
   });
+
+
+  document.querySelectorAll('[data-extra-open]').forEach((button) => {
+    button.addEventListener('click', () => openExtraPage(button.dataset.extraOpen));
+  });
+  document.querySelectorAll('[data-extra-back]').forEach((button) => {
+    button.addEventListener('click', showExtrasHub);
+  });
+  $('next-note-button').addEventListener('click', showNextNote);
+  document.querySelector('[data-game-restart]').addEventListener('click', startGame);
 
   if (typeof Intl.DateTimeFormat.prototype.formatToParts !== 'function') {
     $('selected-date-label').textContent = 'مرورگر از تقویم شمسی پشتیبانی نمی‌کند';
