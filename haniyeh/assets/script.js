@@ -412,6 +412,103 @@
   let gameAnswers = [];
   let lastNoteIndex = -1;
 
+  function renderGameQuestion() {
+    const question = gameQuestions[gameRound];
+    if (!question) {
+      finishGame();
+      return;
+    }
+
+    const counter = $('game-counter');
+    const questionElement = $('game-question');
+    const optionsContainer = $('game-options');
+    const progress = document.querySelector('.game-progress');
+    const progressFill = $('game-progress-fill');
+
+    counter.textContent = faNumber(`انتخاب ${gameRound + 1} از ${gameQuestions.length}`);
+    questionElement.textContent = question.question;
+    optionsContainer.replaceChildren();
+
+    const completed = gameRound;
+    const percent = (completed / gameQuestions.length) * 100;
+    progressFill.style.width = percent + '%';
+    progress.setAttribute('aria-valuenow', String(completed));
+
+    question.options.forEach((option, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'game-choice';
+      button.textContent = option;
+      button.addEventListener('click', () => selectGameAnswer(index));
+      optionsContainer.append(button);
+    });
+  }
+
+  function finishGame() {
+    $('game-stage').hidden = true;
+    $('game-result').hidden = false;
+
+    const progress = document.querySelector('.game-progress');
+    progress.setAttribute('aria-valuenow', String(gameQuestions.length));
+    $('game-progress-fill').style.width = '100%';
+    $('game-counter').textContent = faNumber(`تمام شد؛ ${gameQuestions.length} انتخاب`);
+
+    const summary = $('game-summary');
+    summary.replaceChildren();
+
+    gameAnswers.forEach((answer) => {
+      const item = document.createElement('li');
+      const question = document.createElement('span');
+      const choice = document.createElement('strong');
+
+      question.className = 'game-summary-question';
+      question.textContent = answer.question;
+      choice.textContent = answer.choice;
+
+      item.append(question, choice);
+      summary.append(item);
+    });
+  }
+
+  function selectGameAnswer(optionIndex) {
+    const question = gameQuestions[gameRound];
+    if (!question || !question.options[optionIndex]) return;
+
+    gameAnswers.push({
+      question: question.question,
+      choice: question.options[optionIndex]
+    });
+    gameRound += 1;
+
+    if (gameRound >= gameQuestions.length) {
+      finishGame();
+      return;
+    }
+
+    renderGameQuestion();
+  }
+
+  function startGame() {
+    gameRound = 0;
+    gameAnswers = [];
+    $('game-result').hidden = true;
+    $('game-stage').hidden = false;
+    renderGameQuestion();
+  }
+
+  function showNextNote() {
+    const featuredNote = $('featured-note');
+    if (!featuredNote || notes.length === 0) return;
+
+    let nextIndex = Math.floor(Math.random() * notes.length);
+    if (notes.length > 1 && nextIndex === lastNoteIndex) {
+      nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (notes.length - 1))) % notes.length;
+    }
+
+    lastNoteIndex = nextIndex;
+    featuredNote.textContent = notes[nextIndex];
+  }
+
   function showExtrasHub() {
     showStep('step-hub');
   }
