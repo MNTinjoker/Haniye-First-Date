@@ -8,7 +8,7 @@
   <meta property="og:title" content="برای هانیه؛ یک قرار قشنگ">
   <meta property="og:description" content="هانیه، بیا با هم یک قرار به سلیقه‌ی خودت برنامه‌ریزی کنیم.">
   <title>برای هانیه | یک قرار قشنگ</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261214-haniyeh-3">
+  <link rel="stylesheet" href="assets/styles.css?v=20261214-haniyeh-4">
   <script src="assets/config.js?v=20261214-haniyeh-3" defer></script>
   <script src="assets/script.js?v=20261214-haniyeh-3" defer></script>
 </head>
@@ -85,7 +85,7 @@
           </div>
 
           <div class="wizard-actions">
-            <button class="button button-quiet back-button" type="button" data-back="welcome">برگشت</button>
+            <button class="button button-quiet back-button" type="button" data-back="hub">برگشت به انتخاب مسیر</button>
             <button class="button button-primary" id="to-date-button" type="button" disabled>بریم سراغ تاریخ <span aria-hidden="true">←</span></button>
           </div>
         </section>
@@ -168,6 +168,93 @@
             <div class="response-icon" aria-hidden="true">♥</div>
             <h3>چه خوب که قراره همدیگه رو ببینیم! ♥</h3>
             <p>هانیه، مشتاقم هرچه زودتر ببینمت؛ امیدوارم کنار هم یه قرار قشنگ و پر از لحظه‌های خوب داشته باشیم.</p>
+            <div class="extra-actions"><button class="button button-quiet" type="button" data-back="hub">برگشت به انتخاب مسیر</button></div>
+          </div>
+        </section>
+
+
+        <section class="wizard-step" id="step-hub" aria-labelledby="hub-title" hidden>
+          <div class="extras-heading">
+            <span class="step-kicker">خوش اومدی به دنیای کوچولوی ما</span>
+            <h2 id="hub-title">از کجا شروع کنیم؟</h2>
+            <p>هر بخشی رو که دوست داری انتخاب کن؛ عجله‌ای هم نداریم. 🤍</p>
+          </div>
+          <div class="extras-hub">
+            <button class="extra-card" type="button" data-extra-open="planner">
+              <span class="extra-card-icon" aria-hidden="true">🗓️</span>
+              <span class="extra-card-title">برنامه‌ریزی قرارمون</span>
+              <span class="extra-card-copy">مکان، خوراکی، تاریخ و ساعت رو با سلیقه‌ی خودت انتخاب کن.</span>
+              <span class="extra-card-action">بریم سراغ قرار <span aria-hidden="true">←</span></span>
+            </button>
+            <button class="extra-card" type="button" data-extra-open="game">
+              <span class="extra-card-icon" aria-hidden="true">🎲</span>
+              <span class="extra-card-title">بازی «این یا اون؟»</span>
+              <span class="extra-card-copy">پنج انتخاب سریع و بامزه برای ساختن حال‌وهوای قرارمون.</span>
+              <span class="extra-card-action">شروع بازی <span aria-hidden="true">←</span></span>
+            </button>
+            <button class="extra-card" type="button" data-extra-open="notes">
+              <span class="extra-card-icon" aria-hidden="true">💌</span>
+              <span class="extra-card-title">چند جمله از من</span>
+              <span class="extra-card-copy">چند حرف کوچیک و واقعی که شاید گفتنشون رو‌به‌رو سخت‌تر باشه.</span>
+              <span class="extra-card-action">دیدن جمله‌ها <span aria-hidden="true">←</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="wizard-step extra-page" id="step-game" aria-labelledby="game-title" hidden>
+          <div class="extra-page-heading">
+            <div>
+              <span class="step-kicker">یه بازی کوچولوی دونفره</span>
+              <h2 id="game-title">این یا اون؟</h2>
+              <p>زیاد فکر نکن؛ همونی رو انتخاب کن که همون لحظه بیشتر به دلت می‌شینه.</p>
+            </div>
+            <button class="extra-back" type="button" data-back="hub">برگشت به انتخاب مسیر</button>
+          </div>
+
+          <div class="game-stage" id="game-stage">
+            <div class="game-meta">
+              <span id="game-counter">انتخاب ۱ از ۵</span>
+              <span>بدون جواب درست و غلط ✨</span>
+            </div>
+            <div class="game-progress" role="progressbar" aria-label="پیشرفت بازی" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+              <span id="game-progress-fill"></span>
+            </div>
+            <h3 class="game-question" id="game-question" aria-live="polite">قرارمون با کدوم حال‌وهوا قشنگ‌تره؟</h3>
+            <div class="game-options" id="game-options"></div>
+            <p class="game-hint">فقط پنج انتخاب کوچولو مونده؛ ببینیم سلیقه‌ات چی می‌گه. 🤍</p>
+          </div>
+
+          <div class="game-result" id="game-result" hidden>
+            <div class="game-result-icon" aria-hidden="true">♡</div>
+            <h3>اینم سلیقه‌ی قشنگ تو!</h3>
+            <p>انتخاب‌هات رو کنار هم گذاشتم؛ حالا یه تصویر کوچولو از قرار دلخواهت داریم.</p>
+            <ul class="game-summary" id="game-summary"></ul>
+            <p class="game-result-note">البته بهترین بخشش رو می‌ذاریم برای خودِ قرار؛ چیزهایی که از قبل نمی‌شه پیش‌بینی کرد. ✨</p>
+            <div class="extra-actions">
+              <button class="button button-primary" type="button" data-game-restart>یه دور دیگه بازی کنیم</button>
+              <button class="button button-quiet" type="button" data-back="hub">برگشت به انتخاب مسیر</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="wizard-step extra-page" id="step-notes" aria-labelledby="notes-title" hidden>
+          <div class="extra-page-heading">
+            <div>
+              <span class="step-kicker">چند حرف ساده و از ته دل</span>
+              <h2 id="notes-title">چند جمله از من برای تو</h2>
+              <p>نه حرف‌های بزرگ و عجیب؛ فقط چند تا حس خوب و واقعی.</p>
+            </div>
+            <button class="extra-back" type="button" data-back="hub">برگشت به انتخاب مسیر</button>
+          </div>
+
+          <div class="note-card">
+            <span class="note-card-ornament" aria-hidden="true">✧</span>
+            <p id="featured-note" aria-live="polite">از آشنایی با تو حس خوبی دارم و خوشحالم که قراره بیشتر همدیگه رو بشناسیم.</p>
+            <span class="note-card-heart" aria-hidden="true">♥</span>
+          </div>
+          <div class="extra-actions note-actions">
+            <button class="button button-primary" type="button" id="next-note-button">یه جمله‌ی دیگه بگو</button>
+            <button class="button button-quiet" type="button" data-back="hub">برگشت به انتخاب مسیر</button>
           </div>
         </section>
 
@@ -176,86 +263,6 @@
       <div class="card-bottom"><span>با آرزوی یک لبخند</span><span class="bottom-heart" aria-hidden="true">♥</span></div>
     </section>
 
-
-    <section class="extras-section" aria-labelledby="extras-title">
-      <div class="extras-heading">
-        <span class="step-kicker">یه گوشه‌ی کوچیک برای لبخند</span>
-        <h2 id="extras-title">دعوت فقط به انتخاب قرار ختم نمی‌شه…</h2>
-        <p>دو تا بخش کوچولو هم آماده کردم؛ هرکدوم رو دوست داشتی، امتحان کن.</p>
-      </div>
-
-      <div class="extras-hub" id="extras-hub">
-        <button class="extra-card" type="button" data-extra-open="game">
-          <span class="extra-card-icon" aria-hidden="true">🎲</span>
-          <span class="extra-card-title">بازی «این یا اون؟»</span>
-          <span class="extra-card-copy">پنج انتخاب سریع و بامزه برای ساختن حال‌وهوای قرارمون.</span>
-          <span class="extra-card-action">شروع بازی <span aria-hidden="true">←</span></span>
-        </button>
-        <button class="extra-card" type="button" data-extra-open="notes">
-          <span class="extra-card-icon" aria-hidden="true">💌</span>
-          <span class="extra-card-title">چند جمله از من</span>
-          <span class="extra-card-copy">چند حرف کوچیک و واقعی که شاید گفتنشون رو به رو سخت‌تر باشه.</span>
-          <span class="extra-card-action">دیدن جمله‌ها <span aria-hidden="true">←</span></span>
-        </button>
-      </div>
-
-      <section class="extra-page" id="extra-game" aria-labelledby="game-title" hidden>
-        <div class="extra-page-heading">
-          <div>
-            <span class="step-kicker">یه بازی کوچولوی دونفره</span>
-            <h2 id="game-title">این یا اون؟</h2>
-            <p>زیاد فکر نکن؛ همونی رو انتخاب کن که همون لحظه بیشتر به دلت می‌شینه.</p>
-          </div>
-          <button class="extra-back" type="button" data-extra-back>برگشت</button>
-        </div>
-
-        <div class="game-stage" id="game-stage">
-          <div class="game-meta">
-            <span id="game-counter">انتخاب ۱ از ۵</span>
-            <span>بدون جواب درست و غلط ✨</span>
-          </div>
-          <div class="game-progress" role="progressbar" aria-label="پیشرفت بازی" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
-            <span id="game-progress-fill"></span>
-          </div>
-          <h3 class="game-question" id="game-question" aria-live="polite">قرارمون با کدوم حال‌وهوا قشنگ‌تره؟</h3>
-          <div class="game-options" id="game-options"></div>
-          <p class="game-hint">فقط پنج انتخاب کوچولو مونده؛ ببینیم سلیقه‌ات چی می‌گه. 🤍</p>
-        </div>
-
-        <div class="game-result" id="game-result" hidden>
-          <div class="game-result-icon" aria-hidden="true">♡</div>
-          <h3>اینم سلیقه‌ی قشنگ تو!</h3>
-          <p>انتخاب‌هات رو کنار هم گذاشتم؛ حالا یه تصویر کوچولو از قرار دلخواهت داریم.</p>
-          <ul class="game-summary" id="game-summary"></ul>
-          <p class="game-result-note">البته بهترین بخشش رو می‌ذاریم برای خودِ قرار؛ چیزهایی که از قبل نمی‌شه پیش‌بینی کرد. ✨</p>
-          <div class="extra-actions">
-            <button class="button button-primary" type="button" data-game-restart>یه دور دیگه بازی کنیم</button>
-            <button class="button button-quiet" type="button" data-extra-back>برگشت به بخش‌ها</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="extra-page" id="extra-notes" aria-labelledby="notes-title" hidden>
-        <div class="extra-page-heading">
-          <div>
-            <span class="step-kicker">چند حرف ساده و از ته دل</span>
-            <h2 id="notes-title">چند جمله از من برای تو</h2>
-            <p>نه حرف‌های بزرگ و عجیب؛ فقط چند تا حس خوب و واقعی.</p>
-          </div>
-          <button class="extra-back" type="button" data-extra-back>برگشت</button>
-        </div>
-
-        <div class="note-card">
-          <span class="note-card-ornament" aria-hidden="true">✧</span>
-          <p id="featured-note" aria-live="polite">از آشنایی با تو حس خوبی دارم و خوشحالم که قراره بیشتر همدیگه رو بشناسیم.</p>
-          <span class="note-card-heart" aria-hidden="true">♥</span>
-        </div>
-        <div class="extra-actions note-actions">
-          <button class="button button-primary" type="button" id="next-note-button">یه جمله‌ی دیگه بگو</button>
-          <button class="button button-quiet" type="button" data-extra-back>برگشت به بخش‌ها</button>
-        </div>
-      </section>
-    </section>
 
     <footer class="footer-note"><span>گاهی قشنگ‌ترین اتفاق‌ها با یک انتخاب کوچیک شروع می‌شن.</span><span class="footer-sparkle" aria-hidden="true">✧</span></footer>
   </main>
