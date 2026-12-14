@@ -9,7 +9,7 @@
  * SPREADSHEET_ID to the target spreadsheet ID before deploying.
  */
 
-const SHEET_NAME = 'دعوت هانیه';
+const SHEET_NAME = 'دعوت حانیه';
 
 const MENU_OPTIONS = {
   restaurant: {
@@ -65,7 +65,7 @@ function doPost(e) {
     const sheet = getResponseSheet();
     sheet.appendRow([
       new Date(),
-      'هانیه',
+      'حانیه',
       record.placeType === 'cafe' ? 'کافه' : 'رستوران',
       record.choiceLabel,
       record.dateJalali,
@@ -73,7 +73,7 @@ function doPost(e) {
       record.pageUrl
     ]);
 
-    return jsonOutput({ ok: true, message: 'انتخاب هانیه ذخیره شد.' });
+    return jsonOutput({ ok: true, message: 'انتخاب حانیه ذخیره شد.' });
   } catch (error) {
     console.error(error);
     return jsonOutput({
