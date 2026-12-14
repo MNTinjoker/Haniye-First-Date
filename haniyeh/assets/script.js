@@ -315,7 +315,7 @@
 
   function buildSubmission() {
     return {
-      name: 'هانیه',
+      name: 'حانیه',
       placeType: state.placeType,
       placeLabel: state.placeType === 'cafe' ? 'کافه' : 'رستوران',
       choiceKey: state.choiceKey,
